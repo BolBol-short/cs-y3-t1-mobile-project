@@ -1,9 +1,13 @@
 class Lesson {
-  final int lessonId;
+  final int _lessonId;
   final String lessonName;
+  
 
   Lesson({
-    required this.lessonId, 
+    required this._lessonId, 
     required this.lessonName, 
   });
+
+  int get id => _lessonId;
+  String get name => lessonName;
 }

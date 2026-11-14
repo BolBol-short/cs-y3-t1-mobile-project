@@ -1,8 +1,5 @@
-import '../course/course.dart';
-import '../pet/pet.dart';
-
 class Student {
-  final int studentId;
+  final int _studentId;
   final String studentName;
   List<int> coursesById = [];
   int? petId;
@@ -10,9 +7,13 @@ class Student {
   int exp;
 
   Student({ 
-    required this.studentId, 
+    required this._studentId, 
     required this.studentName, 
     this.coins = 0,
     this.exp = 0,
   });
+
+  // getter
+  int get id => _studentId;
+  String get name => studentName;
 }
