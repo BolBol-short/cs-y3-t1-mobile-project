@@ -73,6 +73,42 @@ void removeCoursefromStudent(int studentId, int courseId){
   existingStudent.coursesById.removeWhere((c) => c == courseId);
 }
 
+void addPettoStudent(int studentId, int petId){
+  Student? existingStudent = _findStudentById(studentId);
+  if (existingStudent == null) throw Exception('Student doesn\'t exist.');
+
+  Pet? existingPet = _findPetById(petId);
+  if (existingPet == null) throw Exception('Pet doesn\'t exist!');
+
+  if (existingStudent.petId != null) throw Exception('Student already has a pet!');
+
+  existingStudent.petId = petId;
+}
+
+void removePetfromStudent(int studentId, int petId){
+  Student? existingStudent = _findStudentById(studentId);
+  if (existingStudent == null) throw Exception('Student doesn\'t exist.');
+
+  Pet? existingPet = _findPetById(petId);
+  if (existingPet == null) throw Exception('Pet doesn\'t exist!');
+
+  if (existingStudent.petId == null) throw Exception('Student doesn\'t have a pet!');
+
+  existingStudent.petId = null;
+}
+
+void changePetfromStudent(int studentId, int newPetId){
+  Student? existingStudent = _findStudentById(studentId);
+  if (existingStudent == null) throw Exception('Student doesn\'t exist.');
+
+  Pet? existingPet = _findPetById(newPetId);
+  if (existingPet == null) throw Exception('Pet doesn\'t exist!');
+
+  if (existingStudent.petId == null) throw Exception('Student doesn\'t have a pet!');
+
+  existingStudent.petId = newPetId;
+}
+
 // Course side
 void addCourse({
   required int id,
