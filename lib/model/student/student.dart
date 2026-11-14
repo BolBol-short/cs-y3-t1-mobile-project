@@ -4,7 +4,7 @@ import '../pet/pet.dart';
 class Student {
   final int studentId;
   final String studentName;
-  List<Course>? courseById;
+  List<int> coursesById = [];
   int? petId;
   int coins;
   int exp;

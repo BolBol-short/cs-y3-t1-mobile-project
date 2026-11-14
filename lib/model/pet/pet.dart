@@ -1,4 +1,4 @@
-enum PetStatus{ happy, full, sad}
+enum PetStatus{ happy, full, sad }
 
 class Pet{
   final int petId;
