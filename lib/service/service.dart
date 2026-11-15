@@ -10,19 +10,19 @@ List<Pet> pets = [];
 
 // Helper functions
 Student? _findStudentById(int id){
-  return students.where((s) => s.studentId == id).firstOrNull;
+  return students.where((s) => s.id == id).firstOrNull;
 }
 
 Course? _findCourseById(int id){
-  return courses.where((c) => c.courseId == id).firstOrNull;
+  return courses.where((c) => c.id == id).firstOrNull;
 }
 
 Lesson? _findLessonById(int id){
-  return lessons.where((l) => l.lessonId == id).firstOrNull;
+  return lessons.where((l) => l.id == id).firstOrNull;
 }
 
 Pet? _findPetById(int id){
-  return pets.where((p) => p.petId == id).firstOrNull;
+  return pets.where((p) => p.id == id).firstOrNull;
 }
 
 // Student side
@@ -41,7 +41,7 @@ void deleteStudent(int id){
   Student? existingStudent = _findStudentById(id);
   if (existingStudent == null) throw Exception('Student doesn\'t exist.');
 
-  students.removeWhere((s) => s.studentId == id);
+  students.removeWhere((s) => s.id == id);
 }
 
 void addCoursetoStudent(int studentId, int courseId){
@@ -56,7 +56,7 @@ void addCoursetoStudent(int studentId, int courseId){
     throw Exception('Course is already added into Student!');
   }
 
-  existingStudent.coursesById.add(existingCourse.courseId);
+  existingStudent.coursesById.add(existingCourse.id);
 }
 
 void removeCoursefromStudent(int studentId, int courseId){
@@ -125,7 +125,7 @@ void deleteCourse(int id){
   Course? existingCourse = _findCourseById(id);
   if (existingCourse == null) throw Exception('Course doesn\'t exist!');
 
-  courses.removeWhere((c) => c.courseId == id);
+  courses.removeWhere((c) => c.id == id);
 }
 
 // Lesson side
@@ -144,7 +144,7 @@ void deleteLesson(int id){
   Lesson? existingLesson = _findLessonById(id);
   if (existingLesson == null) throw Exception('Lesson doesn\'t exist!');
 
-  lessons.removeWhere((l) => l.lessonId == id);
+  lessons.removeWhere((l) => l.id == id);
 }
 
 // Pet side
@@ -163,5 +163,5 @@ void deletePet(int id){
   Pet? existingPet = _findPetById(id);
   if (existingPet == null) throw Exception('Pet doesn\'t exists!');
 
-  pets.removeWhere((p) => p.petId == id);
+  pets.removeWhere((p) => p.id == id);
 }
