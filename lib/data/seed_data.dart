@@ -77,11 +77,66 @@ Course buildLinearAlgebraCourse() {
         rewardExp: 40,
       ),
     ],
+    comingSoon: true,
   );
 }
 
-Treat buildCookie() => Treat(treatId: 1, treatName: 'Cookie', treatType: TreatType.food, price: 10, fullness: 20);
+Course buildDiscreteMathCourse() {
+  return Course(
+    courseId: 2,
+    courseName: 'Discrete Math',
+    lessons: [
+      Lesson(
+        lessonId: 4,
+        lessonName: 'Sets',
+        theory: 'A set is a group of different things. The union joins two sets, the intersection keeps what both share.',
+        sample: '{1, 2} union {2, 3} = {1, 2, 3}, and {1, 2} intersection {2, 3} = {2}',
+        questions: [
+          Question(
+            questionText: 'What is {1, 2} union {2, 4}?',
+            choices: ['{2}', '{1, 2, 4}', '{1, 2, 2, 4}'],
+            correctIndex: 1,
+            hint: 'Join both sets, but write each number only once.',
+          ),
+          Question(
+            questionText: 'What is {1, 2, 3} intersection {3, 4}?',
+            choices: ['{3}', '{1, 2, 3, 4}', '{}'],
+            correctIndex: 0,
+            hint: 'Keep only the numbers that are in both sets.',
+          ),
+        ],
+        rewardCoins: 20,
+        rewardExp: 40,
+      ),
+      Lesson(
+        lessonId: 5,
+        lessonName: 'Logic',
+        theory: 'A statement is true or false. "A and B" is true only when both are true. "A or B" is true when at least one is true.',
+        sample: 'true and false = false, true or false = true',
+        questions: [
+          Question(
+            questionText: 'What is true and false?',
+            choices: ['true', 'false'],
+            correctIndex: 1,
+            hint: '"And" needs both sides to be true.',
+          ),
+          Question(
+            questionText: 'What is false or true?',
+            choices: ['true', 'false'],
+            correctIndex: 0,
+            hint: '"Or" needs only one side to be true.',
+          ),
+        ],
+        rewardCoins: 20,
+        rewardExp: 40,
+      ),
+    ],
+    comingSoon: true,
+  );
+}
+
+Treat buildTuna() => Treat(treatId: 1, treatName: 'Tuna', treatType: TreatType.food, price: 10, fullness: 20);
 
 Treat buildMilk() => Treat(treatId: 2, treatName: 'Milk', treatType: TreatType.drink, price: 25, fullness: 50);
 
-Market buildMarket() => Market(treats: [buildCookie(), buildMilk()]);
+Market buildMarket() => Market(treats: [buildTuna(), buildMilk()]);

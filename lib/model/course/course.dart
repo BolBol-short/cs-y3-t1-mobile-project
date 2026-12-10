@@ -4,11 +4,13 @@ class Course {
   final int _courseId;
   final String courseName;
   final List<Lesson> _lessons;
+  final bool comingSoon;
 
   Course({
     required this._courseId,
     required this.courseName,
     required List<Lesson> lessons,
+    this.comingSoon = false,
   }) : _lessons = List.unmodifiable(lessons);
 
   // getter

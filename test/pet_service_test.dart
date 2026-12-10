@@ -7,20 +7,20 @@ import 'package:cs_y3_t1_mobile_project/service/pet_service.dart';
 
 import 'package:cs_y3_t1_mobile_project/data/seed_data.dart';
 
-// A student with a pet and one cookie in the inventory.
-Student studentWithPetAndCookie(PetService service, Treat cookie) {
+// A student with a pet and one Tuna in the inventory.
+Student studentWithPetAndTuna(PetService service, Treat Tuna) {
   Student student = Student(studentId: 1, studentName: 'Dara');
   service.adoptPet(student, Pet(petId: 1, petName: 'Mochi'));
-  student.addTreats(cookie, 1);
+  student.addTreats(Tuna, 1);
   return student;
 }
 
-// A student whose pet has the given fullness and a cookie waiting in the bowl.
-Student studentWithCookieInBowl(PetService service, Treat cookie, int fullness) {
+// A student whose pet has the given fullness and a Tuna waiting in the bowl.
+Student studentWithTunaInBowl(PetService service, Treat Tuna, int fullness) {
   Student student = Student(studentId: 1, studentName: 'Dara');
   service.adoptPet(student, Pet(petId: 1, petName: 'Mochi', fullness: fullness));
-  student.addTreats(cookie, 1);
-  service.putInBowl(student, cookie);
+  student.addTreats(Tuna, 1);
+  service.putInBowl(student, Tuna);
   return student;
 }
 
@@ -107,29 +107,29 @@ void main() {
 
   test('putInBowl moves one treat from the inventory into the bowl', () {
     PetService service = PetService();
-    Treat cookie = buildCookie();
-    Student student = studentWithPetAndCookie(service, cookie);
+    Treat Tuna = buildTuna();
+    Student student = studentWithPetAndTuna(service, Tuna);
 
-    service.putInBowl(student, cookie);
+    service.putInBowl(student, Tuna);
 
-    expect(student.bowl, cookie);
-    expect(student.treatCount(cookie), 0);
+    expect(student.bowl, Tuna);
+    expect(student.treatCount(Tuna), 0);
   });
 
   test('putInBowl throws when the bowl already has a treat', () {
     PetService service = PetService();
-    Treat cookie = buildCookie();
-    Student student = studentWithPetAndCookie(service, cookie);
-    student.addTreats(cookie, 1);
-    service.putInBowl(student, cookie);
+    Treat Tuna = buildTuna();
+    Student student = studentWithPetAndTuna(service, Tuna);
+    student.addTreats(Tuna, 1);
+    service.putInBowl(student, Tuna);
 
-    expect(() => service.putInBowl(student, cookie), throwsException);
-    expect(student.treatCount(cookie), 1);
+    expect(() => service.putInBowl(student, Tuna), throwsException);
+    expect(student.treatCount(Tuna), 1);
   });
 
   test('putInBowl throws when the student does not own the treat', () {
     PetService service = PetService();
-    Student student = studentWithPetAndCookie(service, buildCookie());
+    Student student = studentWithPetAndTuna(service, buildTuna());
 
     expect(() => service.putInBowl(student, buildMilk()), throwsException);
     expect(student.bowl, isNull);
@@ -137,17 +137,17 @@ void main() {
 
   test('putInBowl throws when the student has no pet', () {
     PetService service = PetService();
-    Treat cookie = buildCookie();
-    Student student = studentWithPetAndCookie(service, cookie);
+    Treat Tuna = buildTuna();
+    Student student = studentWithPetAndTuna(service, Tuna);
     service.releasePet(student);
 
-    expect(() => service.putInBowl(student, cookie), throwsException);
-    expect(student.treatCount(cookie), 1);
+    expect(() => service.putInBowl(student, Tuna), throwsException);
+    expect(student.treatCount(Tuna), 1);
   });
 
   test('feedPet makes the pet eat the treat in the bowl', () {
     PetService service = PetService();
-    Student student = studentWithCookieInBowl(service, buildCookie(), 60);
+    Student student = studentWithTunaInBowl(service, buildTuna(), 60);
 
     service.feedPet(student);
 
@@ -157,7 +157,7 @@ void main() {
 
   test('feedPet throws when the bowl is empty', () {
     PetService service = PetService();
-    Student student = studentWithCookieInBowl(service, buildCookie(), 60);
+    Student student = studentWithTunaInBowl(service, buildTuna(), 60);
     service.feedPet(student);
 
     expect(() => service.feedPet(student), throwsException);
@@ -166,16 +166,16 @@ void main() {
 
   test('feedPet throws when the pet is full and the treat stays in the bowl', () {
     PetService service = PetService();
-    Treat cookie = buildCookie();
-    Student student = studentWithCookieInBowl(service, cookie, Pet.maxFullness);
+    Treat Tuna = buildTuna();
+    Student student = studentWithTunaInBowl(service, Tuna, Pet.maxFullness);
 
     expect(() => service.feedPet(student), throwsException);
-    expect(student.bowl, cookie);
+    expect(student.bowl, Tuna);
   });
 
   test('feedPet throws when the student has no pet', () {
     PetService service = PetService();
-    Student student = studentWithCookieInBowl(service, buildCookie(), 60);
+    Student student = studentWithTunaInBowl(service, buildTuna(), 60);
     service.releasePet(student);
 
     expect(() => service.feedPet(student), throwsException);
@@ -183,7 +183,7 @@ void main() {
 
   test('feedPet makes a sad pet happy', () {
     PetService service = PetService();
-    Student student = studentWithCookieInBowl(service, buildCookie(), 0);
+    Student student = studentWithTunaInBowl(service, buildTuna(), 0);
     expect(student.pet!.petStatus, PetStatus.sad);
 
     service.feedPet(student);
@@ -193,7 +193,7 @@ void main() {
 
   test('feedPet caps fullness at the maximum', () {
     PetService service = PetService();
-    Student student = studentWithCookieInBowl(service, buildCookie(), Pet.maxFullness - 10);
+    Student student = studentWithTunaInBowl(service, buildTuna(), Pet.maxFullness - 10);
 
     service.feedPet(student);
 
@@ -204,13 +204,13 @@ void main() {
   test('buyTreat takes coins and adds treats', () {
     PetService service = PetService();
     Market market = buildMarket();
-    Treat cookie = market.treats[0];
+    Treat Tuna = market.treats[0];
     Student student = Student(studentId: 1, studentName: 'Dara', coins: 50);
 
-    service.buyTreat(student, market, cookie, 2);
+    service.buyTreat(student, market, Tuna, 2);
 
     expect(student.coins, 30);
-    expect(student.treatCount(cookie), 2);
+    expect(student.treatCount(Tuna), 2);
   });
 
   test('buyTreat spending exactly all coins leaves zero', () {
