@@ -1,18 +1,20 @@
 import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
+import 'package:cs_y3_t1_mobile_project/model/market/treat.dart';
 import 'package:cs_y3_t1_mobile_project/model/pet/pet.dart';
+import 'package:cs_y3_t1_mobile_project/model/student/student.dart';
+import 'package:cs_y3_t1_mobile_project/service/pet_service.dart';
 import 'package:cs_y3_t1_mobile_project/ui/screens/pet/adopt_pet_screen.dart';
+import 'package:cs_y3_t1_mobile_project/ui/screens/pet/treat_section.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_navigation.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
+import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/pet_scene.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/progress_bar.dart';
 import 'package:flutter/material.dart';
 
 class PetScreen extends StatefulWidget {
-  const PetScreen({
-    super.key,
-    required this.data,
-  });
+  const PetScreen({super.key, required this.data});
 
   final AppData data;
 
@@ -21,11 +23,75 @@ class PetScreen extends StatefulWidget {
 }
 
 class _PetScreenState extends State<PetScreen> {
+  final PetService _service = PetService();
+  int _treatIndex = 0; // which treat the selector shows: 0 = tuna, 1 = milk
+
+  Treat _currentTreat() {
+    return widget.data.market.treats[_treatIndex];
+  }
+
+  void _nextTreat() {
+    setState(() {
+      _treatIndex = _treatIndex + 1;
+      if (_treatIndex == widget.data.market.treats.length) {
+        _treatIndex = 0; // after the last treat, go back to the first
+      }
+    });
+  }
+
+  void _previousTreat() {
+    setState(() {
+      _treatIndex = _treatIndex - 1;
+      if (_treatIndex < 0) {
+        _treatIndex =
+            widget.data.market.treats.length -
+            1; // before the first, go to the last
+      }
+    });
+  }
+
+  void _buy() {
+    try {
+      _service.buyTreat(
+        widget.data.student,
+        widget.data.market,
+        _currentTreat(),
+        1,
+      );
+      setState(() {});
+    } catch (e) {
+      showErrorDialog(context, e);
+    }
+  }
+
+  void _feed() {
+    Student student = widget.data.student;
+    bool bowlWasFull = student.bowl != null;
+
+    try {
+      if (!bowlWasFull) {
+        _service.putInBowl(student, _currentTreat());
+      }
+      _service.feedPet(student);
+    } catch (e) {
+      if (bowlWasFull) {
+        showErrorDialog(
+          context,
+          'The bowl is full. ${student.pet!.name} is not hungry yet.',
+        );
+      } else {
+        showErrorDialog(context, e);
+      }
+    }
+    setState(() {}); // coins, treats, bowl or fullness may have changed
+  }
 
   Future<void> _openAdopt() async {
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => AdoptPetScreen(data: widget.data)),
+      MaterialPageRoute(
+        builder: (context) => AdoptPetScreen(data: widget.data),
+      ),
     );
     setState(() {});
   }
@@ -44,18 +110,34 @@ class _PetScreenState extends State<PetScreen> {
       );
     } else {
       body = ListView(
-        padding: const EdgeInsets.all(16), 
+        padding: const EdgeInsets.all(16),
         children: [
           PetScene(pet: pet, scenery: pet.scenery),
-          ProgressBar(value: pet.fullness, max: Pet.maxFullness, label: 'Fullness'),
+          ProgressBar(
+            value: pet.fullness,
+            max: Pet.maxFullness,
+            label: 'Fullness',
+          ),
+          const SizedBox(height: 16),
+          TreatSection(
+            treat: _currentTreat(),
+            owned: widget.data.student.treatCount(_currentTreat()),
+            onPrevious: _previousTreat,
+            onNext: _nextTreat,
+            onBuy: _buy,
+            onFeed: _feed,
+          ),
         ],
       );
     }
 
     return Scaffold(
-      appBar: const AppTopBar(title: 'Pet', showBack: false,),
+      appBar: const AppTopBar(title: 'Pet', showBack: false),
       body: body,
-      bottomNavigationBar: AppBottomNavigation(currentIndex: 2, onTap: (index) => openTab(context, index, widget.data)),
+      bottomNavigationBar: AppBottomNavigation(
+        currentIndex: 2,
+        onTap: (index) => openTab(context, index, widget.data),
+      ),
     );
   }
 }
