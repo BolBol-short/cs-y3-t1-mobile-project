@@ -325,7 +325,7 @@ void main() {
 
     service.completeLesson(student, course, vectors, vectorsAnswers);
 
-    expect(student.pet!.fullness, 60 - LearningService.lessonHungry);
+    expect(student.pet!.fullness, 60 - LearningService.lessonHunger);
   });
 
   test('completeLesson never makes the cat less than empty', () {
