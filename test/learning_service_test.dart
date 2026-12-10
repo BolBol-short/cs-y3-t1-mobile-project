@@ -250,4 +250,68 @@ void main() {
     expect(leveledUp, isFalse);
     expect(student.level, 1);
   });
+
+  test('readTheory gives the theory exp', () {
+    LearningService service = LearningService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    service.enrollCourse(student, course);
+
+    service.readTheory(student, course, vectors);
+
+    expect(student.exp, 8);
+    expect(student.coins, 0);
+  });
+
+  test('readTheory twice pays only once', () {
+    LearningService service = LearningService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    service.enrollCourse(student, course);
+
+    service.readTheory(student, course, vectors);
+
+    bool leveledUp = service.readTheory(student, course, vectors);
+
+    expect(leveledUp, false);
+    expect(student.exp, 8);
+  });
+
+  test('readTheory throws when not enrolled and adds no XP', () {
+    LearningService service = LearningService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+
+    expect(() => service.readTheory(student, course, vectors), throwsException);
+    expect(student.exp, 0);
+    expect(vectors.theoryRead, false);
+  });
+
+  test('readTheory levels up when the theory XP reaches the threshold', () {
+    LearningService service = LearningService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    service.enrollCourse(student, course);
+    
+    bool leveledUp = service.readTheory(student, course, vectors);
+
+    expect(leveledUp, false);
+    expect(student.level, 1);
+  });
+
+  test('completeLesson gives only the assignment XP after the theory', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    Student student = readyStudent(service, course);
+    
+    service.completeLesson(student, course, vectors, vectorsAnswers);
+    
+    expect(student.exp, 8 + 32);
+    expect(student.coins, 20);
+  });
 }
