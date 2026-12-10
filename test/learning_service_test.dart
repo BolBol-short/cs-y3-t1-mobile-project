@@ -4,7 +4,7 @@ import 'package:cs_y3_t1_mobile_project/model/course/lesson.dart';
 import 'package:cs_y3_t1_mobile_project/model/student/student.dart';
 import 'package:cs_y3_t1_mobile_project/service/learning_service.dart';
 
-import 'seed_data.dart';
+import 'package:cs_y3_t1_mobile_project/data/seed_data.dart';
 
 // Correct answers for the Vectors lesson.
 const List<int> vectorsAnswers = [0, 1];

@@ -5,7 +5,7 @@ import 'package:cs_y3_t1_mobile_project/model/pet/pet.dart';
 import 'package:cs_y3_t1_mobile_project/model/student/student.dart';
 import 'package:cs_y3_t1_mobile_project/service/pet_service.dart';
 
-import 'seed_data.dart';
+import 'package:cs_y3_t1_mobile_project/data/seed_data.dart';
 
 // A student with a pet and one cookie in the inventory.
 Student studentWithPetAndCookie(PetService service, Treat cookie) {
