@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
       ),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 0,
-        onTap: (index) {},
+        onTap: (index) => openTab(context, index, data),
       ),
     );
   }

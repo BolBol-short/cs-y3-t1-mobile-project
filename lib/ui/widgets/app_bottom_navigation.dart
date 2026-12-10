@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-// import '../../data/app_data.dart';
-// import '../screens/home/home_screen.dart';
-// import '../screens/learning/learning_screen.dart';
-// import '../screens/pet/pet_screen.dart';
+import '../../data/app_data.dart';
+import '../screens/home/home_screen.dart';
+import '../screens/learning/learning_screen.dart';
+import '../screens/pet/pet_screen.dart';
 
 class AppBottomNavigation extends StatelessWidget {
   const AppBottomNavigation({super.key, required this.currentIndex, required this.onTap});
@@ -23,4 +23,22 @@ class AppBottomNavigation extends StatelessWidget {
       ],
     );
   }
+
+}
+
+void openTab(BuildContext context, int index, AppData data) {
+  Widget screen;
+  if (index == 0) {
+    screen = HomeScreen(data: data);
+  } else if (index == 1) {
+    screen = LearningScreen(data: data);
+  } else {
+    screen = PetScreen(data: data);
+  }
+
+  Navigator.pushAndRemoveUntil(
+    context,
+    MaterialPageRoute(builder: (context) => screen),
+    (route) => false,
+  );
 }
