@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+import 'ui/widgets/coin_badge.dart';
 
 void main(){
   runApp(
-    const MaterialApp(),
+    MaterialApp(
+      home: Scaffold(
+        body: ListView(
+          children: const [CoinBadge(coins: 120)],
+        ),
+      ),
+    ),
   );
 }
