@@ -34,5 +34,9 @@ class Pet {
     _fullness = (_fullness + amount).clamp(happyFullness, maxFullness);
   }
 
+  void getHungry(int amount) {
+    _fullness = (_fullness - amount).clamp(0, maxFullness);
+  }
+
   void changeScenery(PetScenery scene) => _scenery = scene;
 }
