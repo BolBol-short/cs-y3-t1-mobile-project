@@ -1,10 +1,12 @@
 import '../model/course/course.dart';
 import '../model/course/lesson.dart';
 import '../model/course/question.dart';
-import '../model/student/reminder.dart';
 import '../model/student/student.dart';
 
 class LearningService {
+  // theory percentage of completion
+  static const int theoryExpPercent = 20;
+  
   // Replaying a finished lesson pays this percent of the normal reward.
   static const int replayRewardPercent = 25;
 
@@ -20,10 +22,17 @@ class LearningService {
     student.removeCourse(course);
   }
 
-  void readTheory(Student student, Course course, Lesson lesson) {
-    _checkLessonAccess(student, course, lesson);
+  int _theoryExp(Lesson lesson) => lesson.rewardExp * theoryExpPercent ~/ 100;
 
+  bool readTheory(Student student, Course course, Lesson lesson) {
+    _checkLessonAccess(student, course, lesson);
+    if(lesson.theoryRead) return false;
+
+    int oldLevel = student.level;
+    student.addReward(0, _theoryExp(lesson));
     lesson.markTheoryRead();
+
+    return student.level > oldLevel;
   }
 
   bool checkAnswer(Question question, int choiceIndex) {
@@ -54,26 +63,13 @@ class LearningService {
 
     int percent = lesson.completed ? replayRewardPercent : 100;
     int oldLevel = student.level;
+    int assignmentExp = lesson.rewardExp - _theoryExp(lesson);
 
-    student.addReward(lesson.rewardCoins * percent ~/ 100, lesson.rewardExp * percent ~/ 100);
+
+    student.addReward(lesson.rewardCoins * percent ~/ 100, assignmentExp * percent ~/ 100);
     lesson.markCompleted();
 
     return student.level > oldLevel;
-  }
-
-  // Study reminder. Setting a new time replaces the old one and turns it on.
-  void setReminder(Student student, int hour, int minute) {
-    if (hour < 0 || hour > 23) throw Exception('Hour must be between 0 and 23!');
-    if (minute < 0 || minute > 59) throw Exception('Minute must be between 0 and 59!');
-
-    student.setReminder(Reminder(hour: hour, minute: minute));
-  }
-
-  void turnOffReminder(Student student) {
-    Reminder? reminder = student.reminder;
-    if (reminder == null || !reminder.enabled) throw Exception('No reminder is on!');
-
-    reminder.turnOff();
   }
 
   void _checkLessonAccess(Student student, Course course, Lesson lesson) {

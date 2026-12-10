@@ -163,7 +163,7 @@ void main() {
     service.completeLesson(student, course, vectors, vectorsAnswers);
 
     expect(student.coins, 20 + 5);
-    expect(student.exp, 40 + 10);
+    expect(student.exp, 40 + 8);
     expect(vectors.timesCompleted, 2);
   });
 
@@ -217,7 +217,7 @@ void main() {
 
     expect(() => service.completeLesson(student, course, vectors, [0, 0]), throwsException);
     expect(student.coins, 0);
-    expect(student.exp, 0);
+    expect(student.exp, 8);
     expect(vectors.completed, isFalse);
   });
 
@@ -249,81 +249,5 @@ void main() {
 
     expect(leveledUp, isFalse);
     expect(student.level, 1);
-  });
-
-  test('setReminder creates a reminder that is on', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-
-    service.setReminder(student, 20, 30);
-
-    expect(student.reminder!.hour, 20);
-    expect(student.reminder!.minute, 30);
-    expect(student.reminder!.enabled, isTrue);
-  });
-
-  test('setReminder accepts the earliest and latest times of the day', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-
-    service.setReminder(student, 0, 0);
-    expect(student.reminder!.hour, 0);
-
-    service.setReminder(student, 23, 59);
-    expect(student.reminder!.minute, 59);
-  });
-
-  test('setReminder throws when the hour is 24', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-
-    expect(() => service.setReminder(student, 24, 0), throwsException);
-    expect(student.reminder, isNull);
-  });
-
-  test('setReminder throws when the minute is negative', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-
-    expect(() => service.setReminder(student, 8, -1), throwsException);
-    expect(student.reminder, isNull);
-  });
-
-  test('setReminder again replaces the time and turns it back on', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-    service.setReminder(student, 8, 0);
-    service.turnOffReminder(student);
-
-    service.setReminder(student, 21, 15);
-
-    expect(student.reminder!.hour, 21);
-    expect(student.reminder!.enabled, isTrue);
-  });
-
-  test('turnOffReminder turns the reminder off', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-    service.setReminder(student, 20, 30);
-
-    service.turnOffReminder(student);
-
-    expect(student.reminder!.enabled, isFalse);
-  });
-
-  test('turnOffReminder throws when there is no reminder', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-
-    expect(() => service.turnOffReminder(student), throwsException);
-  });
-
-  test('turnOffReminder throws when the reminder is already off', () {
-    LearningService service = LearningService();
-    Student student = Student(studentId: 1, studentName: 'Dara');
-    service.setReminder(student, 20, 30);
-    service.turnOffReminder(student);
-
-    expect(() => service.turnOffReminder(student), throwsException);
   });
 }

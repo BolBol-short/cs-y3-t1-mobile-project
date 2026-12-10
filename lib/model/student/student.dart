@@ -3,7 +3,6 @@ import 'dart:collection';
 import '../course/course.dart';
 import '../market/treat.dart';
 import '../pet/pet.dart';
-import 'reminder.dart';
 
 class Student {
   static const int expPerLevel = 100;
@@ -15,7 +14,6 @@ class Student {
   Pet? _pet;
   // The treat waiting in the pet's feeding bowl, if any.
   Treat? _bowl;
-  Reminder? _reminder;
   final List<Course> _courses = [];
   // treat id -> how many of that treat the student owns
   final Map<int, int> _treats = {};
@@ -35,7 +33,6 @@ class Student {
   int get level => _exp ~/ expPerLevel + 1;
   Pet? get pet => _pet;
   Treat? get bowl => _bowl;
-  Reminder? get reminder => _reminder;
   List<Course> get courses => UnmodifiableListView(_courses);
 
   int treatCount(Treat treat) => _treats[treat.id] ?? 0;
@@ -57,5 +54,4 @@ class Student {
   void removePet() => _pet = null;
   void fillBowl(Treat treat) => _bowl = treat;
   void emptyBowl() => _bowl = null;
-  void setReminder(Reminder reminder) => _reminder = reminder;
 }
