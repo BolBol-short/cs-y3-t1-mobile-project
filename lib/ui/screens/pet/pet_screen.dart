@@ -1,5 +1,6 @@
 import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
 import 'package:cs_y3_t1_mobile_project/model/pet/pet.dart';
+import 'package:cs_y3_t1_mobile_project/ui/screens/pet/adopt_pet_screen.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_navigation.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
@@ -20,6 +21,15 @@ class PetScreen extends StatefulWidget {
 }
 
 class _PetScreenState extends State<PetScreen> {
+
+  Future<void> _openAdopt() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => AdoptPetScreen(data: widget.data)),
+    );
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     Pet? pet = widget.data.student.pet;
@@ -29,7 +39,7 @@ class _PetScreenState extends State<PetScreen> {
       body = Column(
         children: [
           const Text('You have no cat'),
-          AppButton(label: 'Adopt', onPressed: () {}),
+          AppButton(label: 'Adopt', onPressed: _openAdopt),
         ],
       );
     } else {
