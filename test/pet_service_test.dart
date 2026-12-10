@@ -253,4 +253,21 @@ void main() {
     expect(() => service.buyTreat(student, buildMarket(), cake, 1), throwsException);
     expect(student.coins, 50);
   });
+
+  test('changeScenery changes the scenery of the pet', () {
+    PetService service = PetService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+    service.adoptPet(student, Pet(petId: 1, petName: 'Mimi'));
+
+    service.changeScenery(student, PetScenery.desert);
+
+    expect(student.pet!.scenery, PetScenery.desert);
+  });
+
+  test('changeScenery throws when the student has no pet', () {
+    PetService service = PetService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+
+    expect(() => service.changeScenery(student, PetScenery.desert), throwsException);
+  });
 }
