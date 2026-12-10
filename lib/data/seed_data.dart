@@ -3,8 +3,9 @@ import 'package:cs_y3_t1_mobile_project/model/course/lesson.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/question.dart';
 import 'package:cs_y3_t1_mobile_project/model/market/market.dart';
 import 'package:cs_y3_t1_mobile_project/model/market/treat.dart';
+import 'package:cs_y3_t1_mobile_project/model/student/student.dart';
 
-// Fresh objects for every test, so no test can change another test's data.
+// Data for the application
 Course buildLinearAlgebraCourse() {
   return Course(
     courseId: 1,
@@ -140,3 +141,5 @@ Treat buildTuna() => Treat(treatId: 1, treatName: 'Tuna', treatType: TreatType.f
 Treat buildMilk() => Treat(treatId: 2, treatName: 'Milk', treatType: TreatType.drink, price: 25, fullness: 50);
 
 Market buildMarket() => Market(treats: [buildTuna(), buildMilk()]);
+
+Student buildStudent() => Student(studentId: 1, studentName: 'Bolbol');
