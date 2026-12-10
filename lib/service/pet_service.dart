@@ -22,7 +22,7 @@ class PetService {
 
   void changeScenery(Student student, PetScenery scenery){
     Pet? pet = student.pet;
-    if (pet == null) throw Exception("Student doesn\'t have a pet");
+    if (pet == null) throw Exception("Student doesn't have a pet");
   
     pet.changeScenery(scenery);
   }

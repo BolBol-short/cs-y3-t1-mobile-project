@@ -4,11 +4,12 @@ import '../model/course/question.dart';
 import '../model/student/student.dart';
 
 class LearningService {
-  // theory percentage of completion
+  // theory exp percent
   static const int theoryExpPercent = 20;
-  
-  // Replaying a finished lesson pays this percent of the normal reward.
+  // replay reward
   static const int replayRewardPercent = 25;
+  // pet gets hungry after the lesson
+  static const int lessonHunger = 15;
 
   void enrollCourse(Student student, Course course) {
     if (student.courses.contains(course)) throw Exception('Student is already enrolled in this course!');
@@ -68,6 +69,7 @@ class LearningService {
 
     student.addReward(lesson.rewardCoins * percent ~/ 100, assignmentExp * percent ~/ 100);
     lesson.markCompleted();
+    student.pet?.getHungry(lessonHunger);
 
     return student.level > oldLevel;
   }

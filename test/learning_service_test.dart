@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/course.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/lesson.dart';
+import 'package:cs_y3_t1_mobile_project/model/pet/pet.dart';
 import 'package:cs_y3_t1_mobile_project/model/student/student.dart';
 import 'package:cs_y3_t1_mobile_project/service/learning_service.dart';
 
@@ -313,5 +314,40 @@ void main() {
     
     expect(student.exp, 8 + 32);
     expect(student.coins, 20);
+  });
+
+  test('completeLesson makes the cat hungrier', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    Student student = readyStudent(service, course);
+    student.assignPet(Pet(petId: 1, petName: 'Mimi', fullness: 60));
+
+    service.completeLesson(student, course, vectors, vectorsAnswers);
+
+    expect(student.pet!.fullness, 60 - LearningService.lessonHungry);
+  });
+
+  test('completeLesson never makes the cat less than empty', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    Student student = readyStudent(service, course);
+    student.assignPet(Pet(petId: 1, petName: 'Mimi', fullness: 10));
+
+    service.completeLesson(student, course, vectors, vectorsAnswers);
+
+    expect(student.pet!.fullness, 0);
+  });
+
+  test('completeLesson with a wrong answer does not make the cat hungrier', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    Student student = readyStudent(service, course);
+    student.assignPet(Pet(petId: 1, petName: 'Mimi', fullness: 60));
+
+    expect(() => service.completeLesson(student, course, vectors, [0, 0]), throwsException);
+    expect(student.pet!.fullness, 60);
   });
 }
