@@ -20,6 +20,13 @@ class PetService {
     student.assignPet(newPet);
   }
 
+  void changeScenery(Student student, PetScenery scenery){
+    Pet? pet = student.pet;
+    if (pet == null) throw Exception("Student doesn\'t have a pet");
+  
+    pet.changeScenery(scenery);
+  }
+
   void releasePet(Student student) {
     if (student.pet == null) throw Exception('Student doesn\'t have a pet!');
 
