@@ -1,9 +1,7 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 
 class ProgressBar extends StatelessWidget {
-  const new({
+  const ProgressBar({
     super.key, 
     required this.value, 
     required this.max,
@@ -16,7 +14,16 @@ class ProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double fraction = max <= 0 ? 0 : (value / max).clamp(0, 1);
+    // the bar needs a number from 0 to 1
+    double fraction = 0;
+    if (max > 0) {
+      fraction = value / max;
+    }
+
+    // a value above max stays a full bar
+    if (fraction > 1) {
+      fraction = 1;
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
