@@ -1,4 +1,5 @@
 enum PetStatus { happy, full, sad }
+enum PetScenery { garden, forest, desert }
 
 class Pet {
   static const int maxFullness = 100;
@@ -7,6 +8,7 @@ class Pet {
   final int _petId;
   final String petName;
   int _fullness;
+  PetScenery _scenery = PetScenery.garden;
 
   Pet({
     required this._petId,
@@ -19,6 +21,7 @@ class Pet {
   String get name => petName;
   int get fullness => _fullness;
   bool get isFull => _fullness >= maxFullness;
+  PetScenery get scenery => _scenery;
 
   PetStatus get petStatus {
     if (isFull) return PetStatus.full;
@@ -30,4 +33,6 @@ class Pet {
   void eat(int amount) {
     _fullness = (_fullness + amount).clamp(happyFullness, maxFullness);
   }
+
+  void changeScenery(PetScenery scene) => _scenery = scene;
 }
