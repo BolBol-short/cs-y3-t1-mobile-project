@@ -1,6 +1,7 @@
 import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/course.dart';
 import 'package:cs_y3_t1_mobile_project/service/learning_service.dart';
+import 'package:cs_y3_t1_mobile_project/ui/screens/learning/course_screen.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
 import 'package:cs_y3_t1_mobile_project/ui/screens/learning/course_card.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
@@ -52,6 +53,14 @@ class _LearningScreenState extends State<LearningScreen> {
     );
   }
 
+  Future<void> _openCourse(Course course) async {
+    await Navigator.push(
+      context, 
+      MaterialPageRoute(builder: (context) => CourseScreen(data: widget.data, course: course))
+    );
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     List<Widget> children = [];
@@ -63,7 +72,7 @@ class _LearningScreenState extends State<LearningScreen> {
         course: course,
         buttonLabel: 'Drop',
         onButton: () => _drop(course),
-        onTap: () {}, // opens CourseScreen later
+        onTap: () => _openCourse(course),
       ));
     }
 
