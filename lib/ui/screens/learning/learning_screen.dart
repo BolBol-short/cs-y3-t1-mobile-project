@@ -110,17 +110,15 @@ class _LearningScreenState extends State<LearningScreen> {
       children.add(const Text('Try something new'));
     }
     
-    for (Course course in widget.data.courses) {
-      if (!widget.data.student.courses.contains(course)) {
-        children.add(
-          CourseCard(
-            course: course,
-            buttonLabel: 'Enroll',
-            onButton: () => _enroll(course),
-            onTap: _askToJoin,
-          ),
-        );
-      }
+    for (Course course in others) {
+      children.add(
+        CourseCard(
+          course: course,
+          buttonLabel: 'Enroll',
+          onButton: () => _enroll(course),
+          onTap: _askToJoin,
+        ),
+      );
     }
     return Scaffold(
       appBar: const AppTopBar(title: 'Learning', showBack: false),

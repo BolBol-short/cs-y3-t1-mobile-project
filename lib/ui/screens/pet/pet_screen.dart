@@ -187,8 +187,10 @@ class _PetScreenState extends State<PetScreen> {
     if (pet == null) {
       body = Center(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text('You have no cat'),
+            const SizedBox(height: 16),
             AppButton(label: 'Adopt', onPressed: _openAdopt),
           ],
         ),
