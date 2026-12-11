@@ -2,10 +2,13 @@ import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/course.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/lesson.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/question.dart';
+import 'package:cs_y3_t1_mobile_project/model/student/student.dart';
 import 'package:cs_y3_t1_mobile_project/ui/screens/lesson/question_card.dart';
+import 'package:cs_y3_t1_mobile_project/ui/screens/lesson/result_screen.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
 import 'package:cs_y3_t1_mobile_project/service/learning_service.dart';
+import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
 import 'package:flutter/material.dart';
 
 class AssignmentScreen extends StatefulWidget {
@@ -62,7 +65,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
 
     List<int> wrong = _service.wrongAnswers(widget.lesson, _answers);
     if (wrong.isEmpty){
-      Navigator.pop(context);
+      _finish();
       return;
     }
 
@@ -72,6 +75,36 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
       _picked = null;
       _redo = true;
     });
+  }
+
+  void _finish() {
+    Student student = widget.data.student;
+    int coinsBefore = student.coins;
+    int expBefore = student.exp;
+
+    bool leveledUp;
+    try {
+      leveledUp = _service.completeLesson(student, widget.course, widget.lesson, _answers);
+    } catch (e) {
+      showErrorDialog(context, e);
+      return;
+    }
+
+    int coinsEarned = student.coins - coinsBefore;
+    int expEarned = student.exp - expBefore;
+
+    Navigator.pushReplacement(
+      context, 
+      MaterialPageRoute(
+        builder: (context) => ResultScreen(
+          lessonName: widget.lesson.name, 
+          coins: coinsEarned, 
+          exp: expEarned, 
+          leveledUp: leveledUp, 
+          level: student.level,
+        ),
+      ),
+    );
   }
 
   @override
