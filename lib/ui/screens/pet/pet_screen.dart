@@ -185,11 +185,13 @@ class _PetScreenState extends State<PetScreen> {
 
     Widget body;
     if (pet == null) {
-      body = Column(
-        children: [
-          const Text('You have no cat'),
-          AppButton(label: 'Adopt', onPressed: _openAdopt),
-        ],
+      body = Center(
+        child: Column(
+          children: [
+            const Text('You have no cat'),
+            AppButton(label: 'Adopt', onPressed: _openAdopt),
+          ],
+        ),
       );
     } else {
       body = ListView(
@@ -234,7 +236,7 @@ class _PetScreenState extends State<PetScreen> {
     }
 
     return Scaffold(
-      appBar: AppTopBar(title: 'Pet', showBack: false, actions: actions,),
+      appBar: AppTopBar(title: 'Pet', showBack: false, actions: actions),
       body: body,
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 2,

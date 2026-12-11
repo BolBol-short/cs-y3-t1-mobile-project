@@ -46,7 +46,7 @@ class _LearningScreenState extends State<LearningScreen> {
         ],
       ),
     );
-    
+
     if (ok != true) return;
 
     try {
@@ -99,7 +99,17 @@ class _LearningScreenState extends State<LearningScreen> {
       );
     }
 
-    children.add(const Text('Try something new'));
+    List<Course> others = [];
+    for (Course course in widget.data.courses){
+      if (!widget.data.student.courses.contains(course)) {
+        others.add(course);
+      }
+    }
+
+    if (others.isNotEmpty){
+      children.add(const Text('Try something new'));
+    }
+    
     for (Course course in widget.data.courses) {
       if (!widget.data.student.courses.contains(course)) {
         children.add(
