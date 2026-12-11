@@ -270,4 +270,29 @@ void main() {
 
     expect(() => service.changeScenery(student, PetScenery.desert), throwsException);
   });
+
+  test('adoptPet accepts a name of exactly 20 letters', () {
+    PetService service = PetService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+
+    service.adoptPet(student, Pet(petId: 1, petName: 'A' * 20));
+    expect(student.pet, isNotNull);
+  });
+
+  test('adoptPet throws when the pet name is longer than 20 letters', () {
+    PetService service = PetService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+
+    expect(() => service.adoptPet(student, Pet(petId: 1, petName: 'A' * 21)), throwsException);
+    expect(student.pet, isNull);
+  });
+
+  test('changePet throws when the new name is longer than 20 letters', () {
+    PetService service = PetService();
+    Student student = Student(studentId: 1, studentName: 'Dara');
+    service.adoptPet(student, Pet(petId: 1, petName: 'Mochi'));
+
+    expect(() => service.changePet(student, Pet(petId: 2, petName: 'A' * 21)), throwsException);
+    expect(student.pet!.name, 'Mochi');
+  });
 }

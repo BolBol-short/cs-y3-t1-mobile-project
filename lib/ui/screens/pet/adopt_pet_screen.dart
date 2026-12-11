@@ -56,6 +56,7 @@ class _AdoptPetScreenState extends State<AdoptPetScreen> {
         child: Column(
           children: [
             TextField(
+              maxLength: PetService.maxNameLength,
               controller: _nameController,
               decoration: const InputDecoration(labelText: 'Cat name'),
             ),

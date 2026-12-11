@@ -4,10 +4,13 @@ import '../model/pet/pet.dart';
 import '../model/student/student.dart';
 
 class PetService {
+  // maximum length of cat name
+  static const int maxNameLength = 20;
   void adoptPet(Student student, Pet pet) {
     if (student.pet != null) throw Exception('Student already has a pet!');
     if (pet.name.trim().isEmpty) throw Exception('Pet needs a name!');
-
+    if (pet.name.trim().length > maxNameLength) throw Exception('Maximum pet name is $maxNameLength characters long');
+    
     student.assignPet(pet);
   }
 
@@ -16,7 +19,8 @@ class PetService {
     if (oldPet == null) throw Exception('Student doesn\'t have a pet!');
     if (oldPet == newPet) throw Exception('Student already has this pet!');
     if (newPet.name.trim().isEmpty) throw Exception('Pet needs a name!');
-
+    if (newPet.name.trim().length > maxNameLength) throw Exception('Maximum pet name is $maxNameLength characters long');
+    
     student.assignPet(newPet);
   }
 

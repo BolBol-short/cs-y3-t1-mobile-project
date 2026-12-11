@@ -30,7 +30,7 @@ class _LessonScreenState extends State<LessonScreen> {
   bool _reachEnd = false;
 
   void _openAssignment() {
-    Navigator.pushReplacement(
+    Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => AssignmentScreen(

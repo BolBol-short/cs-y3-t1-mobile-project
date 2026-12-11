@@ -46,7 +46,10 @@ class ResultScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: AppButton(
           label: 'Done',
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            Navigator.pop(context);
+            Navigator.pop(context);
+          },
         ),
       ),
     );

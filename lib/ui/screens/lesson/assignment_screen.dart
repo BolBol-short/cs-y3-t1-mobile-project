@@ -84,7 +84,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
 
     bool leveledUp;
     try {
-      leveledUp = _service.completeLesson(student, widget.course, widget.lesson, _answers);
+      leveledUp = _service.completeLesson(student, widget.course, widget.lesson, _answers, redone: _redo);
     } catch (e) {
       showErrorDialog(context, e);
       return;

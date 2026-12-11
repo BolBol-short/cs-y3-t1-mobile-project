@@ -5,6 +5,7 @@ import 'package:cs_y3_t1_mobile_project/ui/screens/learning/lesson_node.dart';
 import 'package:cs_y3_t1_mobile_project/ui/screens/lesson/lesson_screen.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_navigation.dart';
+import 'package:cs_y3_t1_mobile_project/service/learning_service.dart';
 import 'package:flutter/material.dart';
 
 class CourseScreen extends StatefulWidget {
@@ -18,14 +19,17 @@ class CourseScreen extends StatefulWidget {
 }
 
 class _CourseScreenState extends State<CourseScreen> {
+  final LearningService _service = LearningService();
   Future<void> _openLesson(Lesson lesson) async {
     await Navigator.push(
-      context, 
-      MaterialPageRoute(builder: (context) => LessonScreen(
-        data: widget.data, 
-        course: widget.course, 
-        lesson: lesson,
-      )),
+      context,
+      MaterialPageRoute(
+        builder: (context) => LessonScreen(
+          data: widget.data,
+          course: widget.course,
+          lesson: lesson,
+        ),
+      ),
     );
     setState(() {});
   }
@@ -41,10 +45,6 @@ class _CourseScreenState extends State<CourseScreen> {
     }
 
     List<Widget> path = [];
-    path.add(
-      Text(widget.course.name, style: Theme.of(context).textTheme.titleLarge),
-    );
-    path.add(const SizedBox(height: 16));
 
     int row = 0;
     for (Lesson lesson in widget.course.lessons) {
@@ -58,6 +58,12 @@ class _CourseScreenState extends State<CourseScreen> {
       if (row % 2 == 1) {
         x = 0.5;
       }
+      // a locked lesson has no onTap, so LessonNode draws it grey
+      VoidCallback? tap;
+      if (_service.isUnlocked(widget.course, lesson)) {
+        tap = () => _openLesson(lesson);
+      }
+
       path.add(
         Align(
           alignment: Alignment(x, 0),
@@ -65,7 +71,7 @@ class _CourseScreenState extends State<CourseScreen> {
             title: lesson.name,
             icon: icon,
             current: lesson == current,
-            onTap: () => _openLesson(lesson),
+            onTap: tap,
           ),
         ),
       );
