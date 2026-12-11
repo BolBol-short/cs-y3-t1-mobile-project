@@ -2,6 +2,7 @@ import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/course.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/lesson.dart';
 import 'package:cs_y3_t1_mobile_project/ui/screens/learning/lesson_node.dart';
+import 'package:cs_y3_t1_mobile_project/ui/screens/lesson/lesson_screen.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_navigation.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,17 @@ class CourseScreen extends StatefulWidget {
 }
 
 class _CourseScreenState extends State<CourseScreen> {
-  void _openLesson(Lesson lesson) {}
+  Future<void> _openLesson(Lesson lesson) async {
+    await Navigator.push(
+      context, 
+      MaterialPageRoute(builder: (context) => LessonScreen(
+        data: widget.data, 
+        course: widget.course, 
+        lesson: lesson,
+      )),
+    );
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
