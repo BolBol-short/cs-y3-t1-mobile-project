@@ -5,6 +5,7 @@ import 'package:cs_y3_t1_mobile_project/model/course/question.dart';
 import 'package:cs_y3_t1_mobile_project/ui/screens/lesson/question_card.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
+import 'package:cs_y3_t1_mobile_project/service/learning_service.dart';
 import 'package:flutter/material.dart';
 
 class AssignmentScreen extends StatefulWidget {
@@ -24,40 +25,66 @@ class AssignmentScreen extends StatefulWidget {
 }
 
 class _AssignmentScreenState extends State<AssignmentScreen> {
+  final LearningService _service = LearningService();
   late final List<int> _answers = List.filled(
     widget.lesson.questions.length,
     -1,
   );
+  List<int> _queue = [];
   int _position = 0;
   int? _picked;
+  bool _redo = false;
+
+  @override
+  void initState() {
+    super.initState();
+    for (int i = 0; i < widget.lesson.questions.length; i++) {
+      _queue.add(i);
+    }
+  }
 
   void _pick(int choice) {
     setState(() {
       _picked = choice;
-      _answers[_position] = choice;
+      _answers[_queue[_position]] = choice;
     });
   }
 
   void _next() {
-    bool isLast = _position == widget.lesson.questions.length - 1;
-    if (isLast) {
+    bool isLast = _position == _queue.length - 1;
+    if (!isLast) {
+      setState(() {
+        _position = _position + 1;
+        _picked = null;
+      });
+      return;
+    }
+
+    List<int> wrong = _service.wrongAnswers(widget.lesson, _answers);
+    if (wrong.isEmpty){
       Navigator.pop(context);
       return;
     }
 
     setState(() {
-      _position = _position + 1;
+      _queue = wrong;
+      _position = 0;
       _picked = null;
+      _redo = true;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    int total = widget.lesson.questions.length;
-    Question question = widget.lesson.questions[_position];
+    Question question = widget.lesson.questions[_queue[_position]];
+
+    String title = 'Question ${_position + 1} of ${_queue.length}';
+    if (_redo){
+      title = 'Redo the wrong ones: ${_position + 1} of ${_queue.length}';
+    }
 
     String buttonLabel = 'Next';
-    if (_position == total - 1) {
+    if (_position == _queue.length - 1) {
       buttonLabel = 'Finish';
     }
 
@@ -66,7 +93,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Question ${_position + 1} of $total'),
+          Text(title),
           const SizedBox(height: 8,),
           QuestionCard(question: question, picked: _picked, onPick: _pick),
         ],
