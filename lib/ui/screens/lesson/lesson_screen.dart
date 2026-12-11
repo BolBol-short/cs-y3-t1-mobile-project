@@ -2,6 +2,7 @@ import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/course.dart';
 import 'package:cs_y3_t1_mobile_project/model/course/lesson.dart';
 import 'package:cs_y3_t1_mobile_project/service/learning_service.dart';
+import 'package:cs_y3_t1_mobile_project/ui/screens/lesson/assignment_screen.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
@@ -28,6 +29,19 @@ class _LessonScreenState extends State<LessonScreen> {
   final ScrollController _scroll = ScrollController();
   bool _reachEnd = false;
 
+  void _openAssignment() {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AssignmentScreen(
+          data: widget.data,
+          course: widget.course,
+          lesson: widget.lesson,
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _scroll.dispose();
@@ -42,10 +56,10 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   void _checkEnd() {
-    if (_reachEnd){
+    if (_reachEnd) {
       return;
     }
-    if (!_scroll.hasClients){
+    if (!_scroll.hasClients) {
       return;
     }
     if (_scroll.position.pixels < _scroll.position.maxScrollExtent) {
@@ -55,7 +69,11 @@ class _LessonScreenState extends State<LessonScreen> {
     int expBefore = widget.data.student.exp;
     bool leveledUp;
     try {
-      leveledUp = _service.readTheory(widget.data.student, widget.course, widget.lesson);
+      leveledUp = _service.readTheory(
+        widget.data.student,
+        widget.course,
+        widget.lesson,
+      );
     } catch (e) {
       showErrorDialog(context, e);
       return;
@@ -92,7 +110,11 @@ class _LessonScreenState extends State<LessonScreen> {
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16),
-        child: AppButton(label: 'Next', enabled: _reachEnd, onPressed: () {}),
+        child: AppButton(
+          label: 'Next',
+          enabled: _reachEnd,
+          onPressed: _openAssignment,
+        ),
       ),
     );
   }
