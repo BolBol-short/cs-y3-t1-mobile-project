@@ -350,4 +350,52 @@ void main() {
     expect(() => service.completeLesson(student, course, vectors, [0, 0]), throwsException);
     expect(student.pet!.fullness, 60);
   });
+
+  test('completeLesson after a redo pays half of the assignment XP', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    Student student = readyStudent(service, course);
+    int expBefore = student.exp;
+
+    service.completeLesson(student, course, vectors, vectorsAnswers, redone: true);
+
+    expect(student.exp - expBefore, 16);
+    expect(student.coins, 20);
+  });
+
+  test('replaying after a redo pays half of the replay XP', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Lesson vectors = course.lessons[0];
+    Student student = readyStudent(service, course);
+    service.completeLesson(student, course, vectors, vectorsAnswers);
+    int expBefore = student.exp;
+
+    service.completeLesson(student, course, vectors, vectorsAnswers, redone: true);
+
+    expect(student.exp - expBefore, 4);
+  });
+
+  test('a lesson is locked until the one before it is completed', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Student student = readyStudent(service, course);
+
+    expect(service.isUnlocked(course, course.lessons[0]), isTrue);
+    expect(service.isUnlocked(course, course.lessons[1]), isFalse);
+    expect(() => service.readTheory(student, course, course.lessons[1]), throwsException);
+  });
+
+  test('finishing a lesson unlocks the next one', () {
+    LearningService service = LearningService();
+    Course course = buildLinearAlgebraCourse();
+    Student student = readyStudent(service, course);
+
+    service.completeLesson(student, course, course.lessons[0], vectorsAnswers);
+
+    expect(service.isUnlocked(course, course.lessons[1]), isTrue);
+    expect(service.readTheory(student, course, course.lessons[1]), isFalse);
+    expect(course.lessons[1].theoryRead, isTrue);
+  });
 }
