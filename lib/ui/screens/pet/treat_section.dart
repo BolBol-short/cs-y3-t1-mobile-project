@@ -33,11 +33,13 @@ class TreatSection extends StatelessWidget {
                 onPressed: onPrevious,
                 icon: const Icon(Icons.chevron_left),
               ),
-              Column(
-                children: [
-                  Text(treat.name),
-                  Text('${treat.price} coins - you have $owned'),
-                ],
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(treat.name),
+                    Text('${treat.price} coins - you have $owned'),
+                  ],
+                ),
               ),
               IconButton(
                 onPressed: onNext,

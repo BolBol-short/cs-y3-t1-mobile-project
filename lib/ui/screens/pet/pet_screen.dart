@@ -11,6 +11,7 @@ import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/pet_scene.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/progress_bar.dart';
+import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 
 class PetScreen extends StatefulWidget {
@@ -96,6 +97,88 @@ class _PetScreenState extends State<PetScreen> {
     setState(() {});
   }
 
+  void _changeScenery(PetScenery scenery) {
+    try {
+      _service.changeScenery(widget.data.student, scenery);
+      setState(() {});
+    } catch (e) {
+      showErrorDialog(context, e);
+    }
+  }
+
+  void _chooseScenery() {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) {
+        List<Widget> choices = [];
+        for (PetScenery scenery in PetScenery.values) {
+          choices.add(
+            ListTile(
+              title: Text(scenery.name),
+              onTap: () {
+                _changeScenery(scenery);
+                Navigator.pop(sheetContext);
+              },
+            ),
+          );
+        }
+        return AppBottomSheet(
+          title: 'Choose Scenery',
+          child: Column(children: choices),
+          onDone: () => Navigator.pop(sheetContext),
+        );
+      },
+    );
+  }
+
+  Future<void> _openChange() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AdoptPetScreen(data: widget.data, changing: true),
+      ),
+    );
+    setState(() {});
+  }
+
+  Future<void> _release() async {
+    Pet? pet = widget.data.student.pet;
+    if (pet == null) return;
+
+    bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AppDialog(
+        message: 'Release ${pet.name}?',
+        buttons: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Release'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+
+    try {
+      _service.releasePet(widget.data.student);
+    } catch (e) {
+      if (mounted) showErrorDialog(context, e);
+    }
+    setState(() {});
+  }
+
+  void _onMenu(String choice) {
+    if (choice == 'change') {
+      _openChange();
+    } else if (choice == 'release') {
+      _release();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     Pet? pet = widget.data.student.pet;
@@ -131,8 +214,27 @@ class _PetScreenState extends State<PetScreen> {
       );
     }
 
+    List<Widget> actions = [];
+    if (pet != null) {
+      actions.add(
+        IconButton(
+          onPressed: _chooseScenery,
+          icon: const Icon(Icons.landscape),
+        ),
+      );
+      actions.add(
+        PopupMenuButton<String>(
+          onSelected: _onMenu,
+          itemBuilder: (context) => const [
+            PopupMenuItem(value: 'change', child: Text('Change pet')),
+            PopupMenuItem(value: 'release', child: Text('Release')),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
-      appBar: const AppTopBar(title: 'Pet', showBack: false),
+      appBar: AppTopBar(title: 'Pet', showBack: false, actions: actions,),
       body: body,
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 2,

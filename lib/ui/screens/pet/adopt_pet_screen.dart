@@ -7,9 +7,10 @@ import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
 import 'package:flutter/material.dart';
 
 class AdoptPetScreen extends StatefulWidget {
-  const AdoptPetScreen({super.key, required this.data});
+  const AdoptPetScreen({super.key, required this.data, this.changing = false});
 
   final AppData data;
+  final bool changing;
 
   @override
   State<AdoptPetScreen> createState() => _AdoptPetScreenState();
@@ -28,8 +29,12 @@ class _AdoptPetScreenState extends State<AdoptPetScreen> {
   void _adopt() {
     try {
       Pet pet = widget.data.newPet(_nameController.text);
-      _service.adoptPet(widget.data.student, pet);
-      Navigator.pop(context); // back to PetScreen
+      if (widget.changing) {
+        _service.changePet(widget.data.student, pet);
+      } else {
+        _service.adoptPet(widget.data.student, pet);
+      }
+      Navigator.pop(context);
     } catch (e) {
       showErrorDialog(context, e);
     }
@@ -37,8 +42,15 @@ class _AdoptPetScreenState extends State<AdoptPetScreen> {
 
   @override
   Widget build(BuildContext context) {
+    String title = 'Adopt a cat';
+    String buttonLabel = 'Adopt';
+    if (widget.changing) {
+      title = 'Change your cat';
+      buttonLabel = 'Change';
+    }
+
     return Scaffold(
-      appBar: const AppTopBar(title: 'Adopt a cat'),
+      appBar: AppTopBar(title: title),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -47,8 +59,8 @@ class _AdoptPetScreenState extends State<AdoptPetScreen> {
               controller: _nameController,
               decoration: const InputDecoration(labelText: 'Cat name'),
             ),
-            const SizedBox(height: 16,),
-            AppButton(label: 'Adopt', onPressed: _adopt),
+            const SizedBox(height: 16),
+            AppButton(label: buttonLabel, onPressed: _adopt),
           ],
         ),
       ),
