@@ -124,16 +124,20 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
     return Scaffold(
       appBar: AppTopBar(title: widget.lesson.name),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
         children: [
-          Text(title),
-          const SizedBox(height: 8,),
+          Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 7),
           QuestionCard(question: question, picked: _picked, onPick: _pick),
         ],
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: AppButton(label: buttonLabel, onPressed: _next, enabled: _picked != null,),
+      bottomNavigationBar: BottomButton(
+        child: AppButton(
+          label: buttonLabel,
+          icon: Icons.chevron_right,
+          onPressed: _next,
+          enabled: _picked != null,
+        ),
       ),
     );
   }
