@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../model/pet/pet.dart';
+import '../app_colors.dart';
 
 class PetScene extends StatefulWidget {
   const PetScene({super.key, required this.pet, required this.scenery});
@@ -22,33 +23,63 @@ class _PetSceneState extends State<PetScene> with SingleTickerProviderStateMixin
     super.dispose();
   }
 
-   @override
+  @override
   Widget build(BuildContext context) {
     List<Widget> children = [
+      // the scenery (your drawing goes here later)
       Positioned.fill(
         child: Container(
-          color: Colors.grey.shade200,
-          alignment: Alignment.topLeft,
-          padding: const EdgeInsets.all(8),
-          child: Text(widget.scenery.name),
+          decoration: clayBox(AppColors.mint, AppColors.indigo),
+          alignment: Alignment.topCenter,
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            'Scenery: ${widget.scenery.name}',
+            style: const TextStyle(fontSize: 13, color: AppColors.slate),
+          ),
         ),
       ),
-      ScaleTransition(
-        scale: Tween<double>(begin: 1.0, end: 1.08).animate(_controller),
-        child: const Icon(Icons.pets, size: 96),
+      // the cat stands on the floor line, 24 above the bottom
+      Positioned(
+        bottom: 24,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 1.0, end: 1.08).animate(_controller),
+          alignment: Alignment.bottomCenter, // grow from the feet
+          child: const SizedBox(
+            width: 110,
+            height: 120,
+            child: Icon(Icons.pets, size: 96, color: AppColors.indigo),
+          ),
+        ),
       ),
     ];
 
     Pet? pet = widget.pet;
     if (pet != null) {
-      children.add(Positioned(top: 16, child: Chip(label: Text(pet.name))));
+      // the name tag floats just above the cat
+      children.add(
+        Positioned(
+          bottom: 24 + 120 + 9,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: clayBox(AppColors.cream, AppColors.indigo, radius: 90, depth: 2),
+            child: Text(pet.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+          ),
+        ),
+      );
     }
 
-    return SizedBox(
-      height: 220,
-      child: Stack(
-        alignment: Alignment.center,
-        children: children,
+    // same shape as the drawings (360 x 320), but never wider than 300,
+    // so it stays small on big screens too
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300),
+        child: AspectRatio(
+          aspectRatio: 360 / 320,
+          child: Stack(
+            alignment: Alignment.center,
+            children: children,
+          ),
+        ),
       ),
     );
   }

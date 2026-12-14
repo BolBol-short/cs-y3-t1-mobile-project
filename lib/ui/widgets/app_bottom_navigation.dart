@@ -4,6 +4,8 @@ import '../screens/learning/learning_screen.dart';
 import '../screens/pet/pet_screen.dart';
 import 'package:flutter/material.dart';
 
+import '../app_colors.dart';
+
 int _lastTab = 0;
 
 class AppBottomNavigation extends StatelessWidget {
@@ -17,26 +19,23 @@ class AppBottomNavigation extends StatelessWidget {
     int fromTab = _lastTab;
     _lastTab = currentIndex;
 
-    ColorScheme colors = Theme.of(context).colorScheme;
-
     Widget box = FractionallySizedBox(
       widthFactor: 1 / 3,
       child: Container(
         alignment: Alignment.topCenter,
-        padding: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.only(top: 9),
         child: Container(
-          width: 64,
-          height: 32,
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(16),
-          ),
+          width: 90,
+          height: 45,
+          decoration: clayBox(AppColors.sage, AppColors.sageDark, radius: 45),
         ),
       ),
     );
 
     return Container(
-      color: colors.surfaceContainer,
+      color: AppColors.indigo,
+      // 20 on each side puts the 3 tabs where they are in Figma
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Stack(
         children: [
           Positioned.fill(
@@ -51,17 +50,36 @@ class AppBottomNavigation extends StatelessWidget {
               child: box,
             ),
           ),
-          NavigationBar(
-            selectedIndex: currentIndex,
-            onDestinationSelected: onTap,
-            backgroundColor: Colors.transparent, // show the box behind the icons
-            indicatorColor: Colors.transparent, // hide the built-in box
-            elevation: 0,
-            destinations: const [
-              NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
-              NavigationDestination(icon: Icon(Icons.book_outlined), label: 'Learning'),
-              NavigationDestination(icon: Icon(Icons.pets), label: 'Pet'),
-            ],
+          NavigationBarTheme(
+            data: NavigationBarThemeData(
+              // the tab on the sage box is cream, the others are slate
+              iconTheme: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const IconThemeData(color: AppColors.cream);
+                }
+                return const IconThemeData(color: AppColors.slateLight);
+              }),
+              labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const TextStyle(color: AppColors.cream, fontSize: 12);
+                }
+                return const TextStyle(color: AppColors.slateLight, fontSize: 12);
+              }),
+            ),
+            child: NavigationBar(
+              height: 64,
+              labelPadding: EdgeInsets.zero, // label right under the icon
+              selectedIndex: currentIndex,
+              onDestinationSelected: onTap,
+              backgroundColor: Colors.transparent, // show the box behind the icons
+              indicatorColor: Colors.transparent, // hide the built-in box
+              elevation: 0,
+              destinations: const [
+                NavigationDestination(icon: Icon(Icons.home_outlined), label: 'home'),
+                NavigationDestination(icon: Icon(Icons.book_outlined), label: 'learning'),
+                NavigationDestination(icon: Icon(Icons.pets), label: 'pet'),
+              ],
+            ),
           ),
         ],
       ),
