@@ -6,6 +6,8 @@ import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
 import 'package:cs_y3_t1_mobile_project/ui/screens/learning/course_card.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_navigation.dart';
+import 'package:cs_y3_t1_mobile_project/ui/app_colors.dart';
+import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 
 class LearningScreen extends StatefulWidget {
@@ -34,14 +36,20 @@ class _LearningScreenState extends State<LearningScreen> {
       context: context,
       builder: (context) => AppDialog(
         message: 'Drop ${course.name}?',
+        detail: 'Your progress is kept. You can enroll again later.',
         buttons: [
-          TextButton(
+          AppButton(
+            label: 'Cancel',
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            color: AppColors.cream,
+            edge: AppColors.indigo,
           ),
-          TextButton(
+          AppButton(
+            label: 'Drop',
+            icon: Icons.remove,
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Drop'),
+            color: AppColors.coralLight,
+            edge: AppColors.coralDark,
           ),
         ],
       ),
@@ -63,9 +71,11 @@ class _LearningScreenState extends State<LearningScreen> {
       builder: (context) => AppDialog(
         message: 'Join this course to start the lessons',
         buttons: [
-          TextButton(
+          AppButton(
+            label: 'OK',
             onPressed: () => Navigator.pop(context),
-            child: const Text('OK'),
+            color: AppColors.butter,
+            edge: AppColors.butterDark,
           ),
         ],
       ),
@@ -86,7 +96,7 @@ class _LearningScreenState extends State<LearningScreen> {
   Widget build(BuildContext context) {
     List<Widget> children = [];
 
-    children.add(const Text('My courses'));
+    children.add(const _Title('My courses'));
 
     for (Course course in widget.data.student.courses) {
       children.add(
@@ -97,6 +107,7 @@ class _LearningScreenState extends State<LearningScreen> {
           onTap: () => _openCourse(course),
         ),
       );
+      children.add(const SizedBox(height: 13));
     }
 
     List<Course> others = [];
@@ -107,7 +118,7 @@ class _LearningScreenState extends State<LearningScreen> {
     }
 
     if (others.isNotEmpty){
-      children.add(const Text('Try something new'));
+      children.add(const _Title('Try something new'));
     }
     
     for (Course course in others) {
@@ -117,16 +128,33 @@ class _LearningScreenState extends State<LearningScreen> {
           buttonLabel: 'Enroll',
           onButton: () => _enroll(course),
           onTap: _askToJoin,
+          joined: false,
         ),
       );
+      children.add(const SizedBox(height: 13));
     }
     return Scaffold(
       appBar: const AppTopBar(title: 'Learning', showBack: false),
-      body: ListView(padding: const EdgeInsets.all(16), children: children),
+      body: ListView(padding: const EdgeInsets.fromLTRB(20, 13, 20, 20), children: children),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 1,
         onTap: (index) => openTab(context, index, widget.data),
       ),
+    );
+  }
+}
+
+// "My courses" and "Try something new"
+class _Title extends StatelessWidget {
+  const _Title(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 13),
+      child: Text(text, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
     );
   }
 }

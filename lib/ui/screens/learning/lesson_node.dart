@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
+
 class LessonNode extends StatelessWidget {
   const LessonNode({
     super.key,
@@ -14,29 +16,47 @@ class LessonNode extends StatelessWidget {
   final bool current;
   final VoidCallback? onTap;
 
+  static const double width = 160;
+
   @override
   Widget build(BuildContext context) {
-    ColorScheme colors = Theme.of(context).colorScheme;
-    Color circleColor = colors.primary;
+    // done = sage, current = butter, locked or coming soon = slate
+    Color fill = AppColors.sageLight;
+    Color edge = AppColors.sageDark;
+    if (current) {
+      fill = AppColors.butterPale;
+      edge = AppColors.butterDark;
+    }
     if (onTap == null) {
-      circleColor = Colors.grey;
+      fill = AppColors.slateLight;
+      edge = AppColors.indigoDark;
     }
 
-    List<Widget> children = [];
-    if (current) {
-      children.add(Chip(label: const Text('Start')));
-    }
-    children.add(
-      InkWell(
-        onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: CircleAvatar(
-          backgroundColor: circleColor,
-          child: Icon(icon, color: Colors.white),
-        ),
+    // fixed width, so the course path knows where the middle of the node is
+    return SizedBox(
+      width: LessonNode.width,
+      child: Column(
+        children: [
+          InkWell(
+            onTap: onTap,
+            customBorder: const StadiumBorder(),
+            child: Container(
+              width: 60,
+              height: 50,
+              decoration: clayBox(fill, edge, radius: 45),
+              child: Icon(icon, color: AppColors.indigoDark),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            maxLines: 2, // a long name must not push out of its row
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 14),
+          ),
+        ],
       ),
     );
-    children.add(Text(title));
-    return Column(children: children);
   }
 }
