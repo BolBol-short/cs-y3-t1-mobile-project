@@ -1,6 +1,7 @@
 import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
 import 'package:cs_y3_t1_mobile_project/service/pet_service.dart';
 import 'package:cs_y3_t1_mobile_project/model/pet/pet.dart';
+import 'package:cs_y3_t1_mobile_project/ui/app_colors.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
@@ -51,19 +52,38 @@ class _AdoptPetScreenState extends State<AdoptPetScreen> {
 
     return Scaffold(
       appBar: AppTopBar(title: title),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              maxLength: PetService.maxNameLength,
-              controller: _nameController,
-              decoration: const InputDecoration(labelText: 'Cat name'),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+        children: [
+          const Text('Name', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          TextField(
+            maxLength: PetService.maxNameLength,
+            controller: _nameController,
+            style: const TextStyle(fontSize: 16),
+            decoration: InputDecoration(
+              hintText: 'Cat name',
+              hintStyle: const TextStyle(color: AppColors.slateLight),
+              filled: true,
+              fillColor: AppColors.cream,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+              // the same edge when you type and when you don't
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(15),
+                borderSide: const BorderSide(color: AppColors.indigo),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(15),
+                borderSide: const BorderSide(color: AppColors.indigo, width: 2),
+              ),
+              counterStyle: const TextStyle(fontSize: 12),
             ),
-            const SizedBox(height: 16),
-            AppButton(label: buttonLabel, onPressed: _adopt),
-          ],
-        ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: BottomButton(
+        center: true,
+        child: AppButton(label: buttonLabel, icon: Icons.add, onPressed: _adopt),
       ),
     );
   }

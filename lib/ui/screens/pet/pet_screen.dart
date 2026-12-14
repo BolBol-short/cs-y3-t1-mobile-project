@@ -1,4 +1,5 @@
 import 'package:cs_y3_t1_mobile_project/data/app_data.dart';
+import 'package:cs_y3_t1_mobile_project/ui/app_colors.dart';
 import 'package:cs_y3_t1_mobile_project/model/market/treat.dart';
 import 'package:cs_y3_t1_mobile_project/model/pet/pet.dart';
 import 'package:cs_y3_t1_mobile_project/model/student/student.dart';
@@ -9,6 +10,7 @@ import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_navigation.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_button.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_dialog.dart';
+import 'package:cs_y3_t1_mobile_project/ui/widgets/coin_badge.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/pet_scene.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/progress_bar.dart';
 import 'package:cs_y3_t1_mobile_project/ui/widgets/app_bottom_sheet.dart';
@@ -150,13 +152,17 @@ class _PetScreenState extends State<PetScreen> {
       builder: (context) => AppDialog(
         message: 'Release ${pet.name}?',
         buttons: [
-          TextButton(
+          AppButton(
+            label: 'Cancel',
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            color: AppColors.cream,
+            edge: AppColors.indigo,
           ),
-          TextButton(
+          AppButton(
+            label: 'Release',
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Release'),
+            color: AppColors.coralLight,
+            edge: AppColors.coralDark,
           ),
         ],
       ),
@@ -191,21 +197,24 @@ class _PetScreenState extends State<PetScreen> {
           children: [
             const Text('You have no cat'),
             const SizedBox(height: 16),
-            AppButton(label: 'Adopt', onPressed: _openAdopt),
+            AppButton(label: 'Adopt', icon: Icons.add, onPressed: _openAdopt),
           ],
         ),
       );
     } else {
       body = ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         children: [
           PetScene(pet: pet, scenery: pet.scenery),
+          const SizedBox(height: 15),
           ProgressBar(
             value: pet.fullness,
             max: Pet.maxFullness,
             label: 'Fullness',
+            color: AppColors.sage,
+            track: AppColors.sagePale,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 21),
           TreatSection(
             treat: _currentTreat(),
             owned: widget.data.student.treatCount(_currentTreat()),
@@ -218,17 +227,19 @@ class _PetScreenState extends State<PetScreen> {
       );
     }
 
-    List<Widget> actions = [];
+    // the coins, like on Home, so you know what you can buy
+    List<Widget> actions = [CoinBadge(coins: widget.data.student.coins)];
     if (pet != null) {
       actions.add(
         IconButton(
           onPressed: _chooseScenery,
-          icon: const Icon(Icons.landscape),
+          icon: const Icon(Icons.landscape_outlined),
         ),
       );
       actions.add(
         PopupMenuButton<String>(
           onSelected: _onMenu,
+          icon: const Icon(Icons.more_horiz),
           itemBuilder: (context) => const [
             PopupMenuItem(value: 'change', child: Text('Change pet')),
             PopupMenuItem(value: 'release', child: Text('Release')),
