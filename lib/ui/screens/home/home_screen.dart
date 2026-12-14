@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../data/app_data.dart';
 import '../../widgets/app_bar.dart';
 import '../../widgets/app_bottom_navigation.dart';
+import '../../widgets/coin_badge.dart';
 import 'level_card.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -13,12 +14,10 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppTopBar(title: 'Home'),
+      appBar: AppTopBar(title: 'Home', actions: [CoinBadge(coins: data.student.coins)]),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
         children: [
-          _ProfileSection(name: data.student.name),
-          const SizedBox(height: 16),
           LevelCard(student: data.student),
         ],
       ),
@@ -26,24 +25,6 @@ class HomeScreen extends StatelessWidget {
         currentIndex: 0,
         onTap: (index) => openTab(context, index, data),
       ),
-    );
-  }
-}
-
-class _ProfileSection extends StatelessWidget {
-  const _ProfileSection({required this.name});
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const CircleAvatar(radius: 40, child: Icon(Icons.person, size: 40)),
-        const SizedBox(height: 8),
-        Text(name, style: Theme.of(context).textTheme.headlineSmall),
-        const Text('Student'),
-      ],
     );
   }
 }
