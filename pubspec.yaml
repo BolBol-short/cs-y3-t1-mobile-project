@@ -58,8 +58,10 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-    # - ./assets/students/profile1.jpg (Example)
+  assets:
+    - ./assets/pets/
+    - ./assets/treats/
+    - ./assets/scenery/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

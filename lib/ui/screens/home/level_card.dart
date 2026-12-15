@@ -28,6 +28,7 @@ class LevelCard extends StatelessWidget {
                 width: 100,
                 height: 100,
                 decoration: clayBox(Colors.white, AppColors.coral, radius: 50),
+                child: const Icon(Icons.person_rounded, size: 64, color: AppColors.indigo,),
               ),
               const SizedBox(width: 41),
               Expanded(

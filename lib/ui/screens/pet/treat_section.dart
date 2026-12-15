@@ -29,7 +29,10 @@ class TreatSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Treats', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+          const Text(
+            'Treats',
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 15),
           Row(
             children: [
@@ -39,10 +42,14 @@ class TreatSection extends StatelessWidget {
               Container(
                 width: 48,
                 height: 48,
+                padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: AppColors.butterPale,
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.butterDark),
+                ),
+                child: Image.asset(
+                  'assets/treats/${treat.name.toLowerCase()}.png',
                 ),
               ),
               const SizedBox(width: 12),
@@ -50,10 +57,19 @@ class TreatSection extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(treat.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+                    Text(
+                      treat.name,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     Text(
                       '${treat.price} coins - you have $owned',
-                      style: const TextStyle(fontSize: 13, color: AppColors.indigo),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.indigo,
+                      ),
                     ),
                   ],
                 ),
@@ -105,7 +121,10 @@ class _Action extends StatelessWidget {
       children: [
         button,
         const SizedBox(height: 6),
-        Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        ),
       ],
     );
   }
