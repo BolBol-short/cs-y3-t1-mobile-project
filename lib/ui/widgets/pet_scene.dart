@@ -14,7 +14,6 @@ class PetScene extends StatelessWidget {
     Pet? pet = this.pet;
     String status = pet?.petStatus.name ?? 'happy';
     List<Widget> children = [
-      // the scenery (your drawing goes here later)
       Positioned.fill(
         child: Container(
           clipBehavior: Clip.antiAlias,
@@ -29,7 +28,6 @@ class PetScene extends StatelessWidget {
           ),
         ),
       ),
-      // the cat stands on the floor line, 24 above the bottom
       Positioned(
         bottom: 24,
         child: SizedBox(
@@ -44,7 +42,6 @@ class PetScene extends StatelessWidget {
     ];
 
     if (pet != null) {
-      // the name tag floats just above the cat
       children.add(
         Positioned(
           bottom: 24 + 130 + 9,
@@ -65,8 +62,6 @@ class PetScene extends StatelessWidget {
       );
     }
 
-    // same shape as the drawings (360 x 320), but never wider than 300,
-    // so it stays small on big screens too
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 300),
