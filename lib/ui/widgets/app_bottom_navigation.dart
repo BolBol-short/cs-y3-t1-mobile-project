@@ -26,7 +26,7 @@ class AppBottomNavigation extends StatelessWidget {
         padding: const EdgeInsets.only(top: 9),
         child: Container(
           width: 90,
-          height: 45,
+          height: 48,
           decoration: clayBox(AppColors.sage, AppColors.sageDark, radius: 45),
         ),
       ),
